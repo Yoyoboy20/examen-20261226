@@ -1,0 +1,8 @@
+{
+  "name": "cooperative/tracteurs",
+  "description": "Gestion des interventions de la coopérative agricole",
+  "require": {
+    "php": ">=8.0",
+    "flightphp/core": "^3.0"
+  }
+}
