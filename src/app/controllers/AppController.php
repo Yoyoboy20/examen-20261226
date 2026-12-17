@@ -25,6 +25,8 @@ class AppController
         page('journal', [
             'date' => $date,
             'journalier' => $journalier,
+            'beneficesTracteurs' => Repository::beneficesTracteurs(),
+            'beneficesJours' => Repository::beneficesJours(),
             'erreur' => $erreur,
         ], 'Activité journalière');
     }

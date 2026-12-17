@@ -16,6 +16,7 @@
             <th>Hectares travaillés</th>
             <th>Montant recette</th>
             <th>Montant gasoil</th>
+            <th>Bénéfice</th>
         </tr>
     </thead>
     <tbody>
@@ -27,10 +28,39 @@
                 <td><?= h($ligne['hectares_travailles']) ?> ha</td>
                 <td><?= ari($ligne['montant_recette']) ?></td>
                 <td><?= ari($ligne['montant_gasoil']) ?></td>
+                <td><?= ari($ligne['benefice']) ?></td>
             </tr>
         <?php endforeach ?>
         <?php if ($journalier === []): ?>
-            <tr><td colspan="6">Aucune activité pour cette date.</td></tr>
+            <tr><td colspan="7">Aucune activité pour cette date.</td></tr>
         <?php endif ?>
     </tbody>
 </table>
+
+<section>
+    <h2>Bénéfice total par tracteur</h2>
+    <table>
+        <thead><tr><th>Tracteur</th><th>Bénéfice total</th></tr></thead>
+        <tbody>
+        <?php foreach ($beneficesTracteurs as $ligne): ?>
+            <tr>
+                <td><?= h($ligne['immatriculation']) ?></td>
+                <td><?= ari($ligne['benefice']) ?></td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+
+    <h2>Bénéfice total par jour</h2>
+    <table>
+        <thead><tr><th>Date</th><th>Bénéfice total</th></tr></thead>
+        <tbody>
+        <?php foreach ($beneficesJours as $ligne): ?>
+            <tr>
+                <td><?= h($ligne['date_jour']) ?></td>
+                <td><?= ari($ligne['benefice']) ?></td>
+            </tr>
+        <?php endforeach ?>
+        </tbody>
+    </table>
+</section>
