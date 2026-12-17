@@ -56,4 +56,52 @@ class Repository
         $statement->execute();
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public static function tracteurs(): array
+    {
+        $statement = Flight::db()->prepare('SELECT * FROM tracteur ORDER BY immatriculation');
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function disponibles(string $date): array
+    {
+        $statement = Flight::db()->prepare(
+            'SELECT t.id, t.immatriculation, t.recette_minimum
+             FROM tracteur AS t
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM panne AS p
+                 WHERE p.id_tracteur = t.id
+                   AND ? BETWEEN p.date_debut AND p.date_fin
+             )
+             AND NOT EXISTS (
+                 SELECT 1 FROM affectation AS a
+                 WHERE a.id_tracteur = t.id
+                   AND a.date_jour = ?
+             )
+             ORDER BY t.immatriculation'
+        );
+        $statement->execute([$date, $date]);
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function ajouterPanne(int $idTracteur, string $debut, string $fin): void
+    {
+        $statement = Flight::db()->prepare(
+            'INSERT INTO panne (id_tracteur, date_debut, date_fin) VALUES (?, ?, ?)'
+        );
+        $statement->execute([$idTracteur, $debut, $fin]);
+    }
+
+    public static function pannes(): array
+    {
+        $statement = Flight::db()->prepare(
+            'SELECT p.*, t.immatriculation
+             FROM panne AS p
+             JOIN tracteur AS t ON t.id = p.id_tracteur
+             ORDER BY p.date_debut DESC, t.immatriculation'
+        );
+        $statement->execute();
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

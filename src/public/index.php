@@ -14,5 +14,6 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 Flight::route('GET /', [AppController::class, 'journal']);
 Flight::route('GET /journal', [AppController::class, 'journal']);
+Flight::route('POST /pannes', [AppController::class, 'ajouterPanne']);
 
 Flight::start();

@@ -64,3 +64,21 @@
         </tbody>
     </table>
 </section>
+
+<section>
+    <h2>Tracteurs disponibles</h2>
+    <form method="get" action="/journal">
+        <label for="availability-date">Date</label>
+        <input id="availability-date" type="date" name="date" value="<?= h($dateDisponibilite) ?>" required>
+        <button type="submit">Vérifier</button>
+    </form>
+    <p>Disponibles le <?= h($dateDisponibilite) ?> :</p>
+    <ul>
+        <?php foreach ($disponibles as $tracteur): ?>
+            <li><?= h($tracteur['immatriculation']) ?></li>
+        <?php endforeach ?>
+        <?php if ($disponibles === []): ?>
+            <li>Aucun tracteur disponible.</li>
+        <?php endif ?>
+    </ul>
+</section>
